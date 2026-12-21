@@ -21,3 +21,5 @@ GoldHEN's public project documentation describes features of its own system-leve
 
 ## Disclaimer
 Unofficial fan-made project. Not affiliated with Sony, PlayStation, or Rockstar Games. Use game cheats only in Story Mode and check the game's own notices about saving and trophies.
+
+<!-- Trigger GitHub Pages deployment workflow -->
