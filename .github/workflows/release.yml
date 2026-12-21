@@ -1,0 +1,36 @@
+name: Create Raiden Hub first release
+
+on:
+  push:
+    branches:
+      - "release/v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release snapshot
+        uses: actions/checkout@v4
+
+      - name: Publish v1.0.0 and attach the HTML file
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Raiden Hub v1.0.0
+          body: |
+            First public release of Raiden Hub.
+
+            Includes the standalone browser companion:
+            - RDR2 Story Mode cheat phrase reference
+            - GTA V Story Mode phone cheat reference
+            - PS4 personalization guide
+            - RaidenHen project status page
+
+            Open index.html in a modern browser. No build step or dependencies are required.
+          files: |
+            index.html
+          draft: false
+          prerelease: false
