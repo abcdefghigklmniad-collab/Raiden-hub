@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>Raiden Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#30405f;--txt:#eef3ff;--muted:#a9b5ce;--blue:#7dd3fc;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2c4a,#0b1020 60%);color:var(--txt);font:15px/1.5 system-ui,sans-serif}header,main,footer{max-width:1050px;margin:auto;padding-left:18px;padding-right:18px}header{padding-top:28px;padding-bottom:18px}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:.18em;font-weight:800}h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:8px 0}.sub,.meta,.small{color:var(--muted)}main{padding-bottom:45px}.tabs,.tools,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button,button{background:#1c2941;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit;cursor:pointer}.tabs button[aria-selected=true]{border-color:var(--blue);background:#253b5c}button:hover{border-color:var(--blue)}input,select{background:#0f172a;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}input{flex:1;min-width:190px}.panel,.card{background:linear-gradient(145deg,#172239,#111a2c);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.panel h2{margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.card{margin:0}.card h3{font-size:16px;margin:0 0 5px}.code{font:14px ui-monospace,monospace;background:#091222;border:1px solid #263552;border-radius:10px;padding:10px;overflow-wrap:anywhere;color:#dbeafe}.small{font-size:12px}.notice{background:#182b3b;border:1px solid #31536b;border-radius:14px;padding:13px;margin:12px 0}.hidden{display:none!important}a{color:var(--blue)}footer{padding-bottom:28px;color:var(--muted);font-size:12px}
+</style></head><body>
+<header><div class="eyebrow">OFFLINE-FRIENDLY CONSOLE COMPANION</div><h1>RAIDEN HUB</h1><p class="sub">A searchable reference for RDR2 and GTA V Story Mode, plus a practical PS4 personalization guide.</p></header>
+<main>
+<div class="notice"><b>Important:</b> These are built-in single-player game cheats. They are not installed on your PS4 and do not modify game files. Save first: using cheats can disable saving and/or trophies for the current session.</div>
+<nav class="tabs"><button data-tab="rdr" aria-selected="true">RDR2 cheats</button><button data-tab="gta" aria-selected="false">GTA V cheats</button><button data-tab="custom" aria-selected="false">PS4 customization</button><button data-tab="hen" aria-selected="false">RaidenHen</button></nav>
+<section id="rdr" class="section"><div class="panel"><h2>Red Dead Redemption 2</h2><p class="meta">Story Mode · Pause → Settings → Cheats → press △ to enter a phrase. Some phrases require story progress or a newspaper unlock; the game tells you if one is locked.</p></div><div class="tools"><input id="rdrSearch" placeholder="Search RDR2 cheats"><select id="rdrFilter"><option value="all">All categories</option><option>Health & Dead Eye</option><option>Horses</option><option>Travel</option><option>Honor & wanted</option><option>World & camp</option><option>Money</option></select></div><div id="rdrCards" class="grid"></div></section>
+<section id="gta" class="section hidden"><div class="panel"><h2>Grand Theft Auto V</h2><p class="meta">PS4 Story Mode · Open the in-game phone, go to Contacts, open the keypad, enter the number and call. Cheats do not work in GTA Online and disable trophies for the current session.</p></div><div class="tools"><input id="gtaSearch" placeholder="Search GTA V cheats"><select id="gtaFilter"><option value="all">All categories</option><option>Player</option><option>Wanted level</option><option>Movement</option><option>World</option><option>Vehicles</option></select></div><div id="gtaCards" class="grid"></div></section>
+<section id="custom" class="section hidden"><div class="panel"><h2>Home screen appearance</h2><p><b>Change theme:</b> Settings → Themes → Select Theme. Choose an installed theme or one available to your account.</p><p><b>System music and key tones:</b> Settings → Sound and Screen. You can adjust the built-in system music and key-tone options. Standard PS4 settings do not let you replace all system sounds with your own audio.</p><p><b>Background:</b> Some themes provide their own wallpaper and visual effects. Availability depends on the theme.</p></div><div class="panel"><h2>DUALSHOCK 4 light bar</h2><p>Settings → Devices → Controllers → Brightness of DUALSHOCK 4 Light Bar. This changes brightness (Bright, Standard or Dim), not a custom global colour. Individual games can control the light-bar colour while running.</p><p class="small">Raiden Hub cannot apply these changes automatically; these are normal console settings.</p></div><div class="panel"><h2>Safe customization checklist</h2><ul><li>Pick a theme and wallpaper you like.</li><li>Adjust system music and key-tone volume.</li><li>Set controller light-bar brightness.</li><li>Organize games and apps into folders.</li><li>Use the PS4 accessibility options if you want larger text or clearer display elements.</li></ul></div></section>
+<section id="hen" class="section hidden"><div class="panel"><h2>RaidenHen — project status</h2><p><b>RaidenHen is a companion-project name, not a working Homebrew Enabler.</b> This website cannot jailbreak a console, install PKG files, patch firmware, add Settings entries, or inject cheats into a running game.</p><p>GoldHEN's published documentation describes system-level features such as debug settings, plugin support, an integrated cheat menu and an FPS counter. Its main source code is not public, so this project cannot be rebuilt from a complete public GoldHEN source tree. Compatibility depends on the exact firmware and the separate exploit environment.</p><p>Publicly documented project compatibility differs: the official GoldHEN GitHub release page lists support through firmware 11.00 for its v2.4b18 release; community documentation describes later builds and other HEN projects with wider support. I could not verify a reliable public 14.05 compatibility claim for this project. Do not assume 14.04 support means 14.05 support.</p><p><a href="https://github.com/GoldHEN/GoldHEN" target="_blank" rel="noopener">GoldHEN project page</a> · <a href="https://github.com/ItsJokerZz/nexHEN" target="_blank" rel="noopener">nexHEN project page</a></p><div class="notice"><b>RaidenHen status:</b> browser companion only · no firmware patches or exploit payloads.</div></div></section>
+</main><footer>Unofficial fan-made reference. Not affiliated with Rockstar Games, Sony or PlayStation. Verify game cheat availability in-game.</footer>
+<script>
+const rdr=[
+["Refill Health, Stamina & Dead Eye","You flourish before you die","Health & Dead Eye","Refills all three status bars."],
+["Increase Health, Stamina & Dead Eye levels","Seek all the bounty of this place","Health & Dead Eye","Raises the maximum levels."],
+["Infinite Dead Eye","Be greedy only for foresight","Health & Dead Eye","Keeps Dead Eye from draining."],
+["Infinite Stamina","The lucky be strong evermore","Health & Dead Eye","Infinite stamina; newspaper unlock may be required."],
+["Dead Eye level 1","Guide me better","Health & Dead Eye","Sets Dead Eye to level 1."],
+["Dead Eye level 2","Make me better","Health & Dead Eye","Sets Dead Eye to level 2."],
+["Dead Eye level 3","I shall be better","Health & Dead Eye","Sets Dead Eye to level 3."],
+["Dead Eye level 4","I still seek more","Health & Dead Eye","Sets Dead Eye to level 4."],
+["Dead Eye level 5","I seek and I find","Health & Dead Eye","Sets Dead Eye to level 5."],
+["Increase horse bonding","My kingdom is a horse","Horses","Improves bonding with owned horses."],
+["Call horse from any distance","Better than my dog","Horses","Increases horse whistle range."],
+["Spawn a race horse","Run! Run! Run!","Horses","Spawns a race horse."],
+["Spawn a superior horse","You want more than you have","Horses","Spawns a superior horse."],
+["Spawn a random horse","You want something new","Horses","Spawns a random horse."],
+["Spawn a wagon","Keep your dreams simple","Travel","Spawns a wagon."],
+["Spawn a stagecoach","The best of the old ways","Travel","Spawns a stagecoach."],
+["Spawn a buggy","Keep your dreams light","Travel","Spawns a buggy."],
+["Lower wanted level","You want freedom","Honor & wanted","Lowers wanted level."],
+["Clear bounties and wanted status","You want everyone to go away","Honor & wanted","Clears bounties and wanted status."],
+["Increase wanted level","You want punishment","Honor & wanted","Raises wanted level."],
+["Increase honor","Virtue unearned is not virtue","Honor & wanted","Raises honor; unlock may be required."],
+["Decrease honor","You revel in your disgrace, I see","Honor & wanted","Lowers honor."],
+["Reset honor","Balance. All is balance","Honor & wanted","Resets honor to neutral."],
+["Reveal the map","You long for sight and see nothing","World & camp","Reveals the map; newspaper unlock may be required."],
+["Unlock outfits","Vanity. All is vanity","World & camp","Unlocks outfits."],
+["Learn crafting recipes","Eat of knowledge","World & camp","Unlocks crafting recipes."],
+["Unlock camp upgrades","Share","World & camp","Unlocks camp upgrades."],
+["Add $500","Greed is now a virtue","Money","Adds $500."]
+];
+const gta=[
+["Max health & armor","1-999-887-853","Player","Restores health and armor."],
+["Invincibility (5 minutes)","1-999-724-654-5537","Player","Temporary invincibility."],
+["Recharge special ability","1-999-769-3787","Player","Refills special ability."],
+["Give parachute","1-999-759-3483","Player","Adds a parachute."],
+["Super jump","1-999-467-8648","Movement","Enables super jump."],
+["Fast run","1-999-228-2463","Movement","Increases sprint speed."],
+["Fast swim","1-999-468-44557","Movement","Increases swimming speed."],
+["Lower wanted level","1-999-529-93787","Wanted level","Removes one wanted star per use."],
+["Change weather","1-999-625-348-7246","World","Cycles weather types."],
+["Moon gravity","1-999-356-2837","World","Reduces gravity."],
+["Slow motion","1-999-756-966","World","Slows gameplay."],
+["Slippery cars","1-999-766-9329","World","Reduces vehicle traction."],
+["Spawn BMX","1-999-226-348","Vehicles","Spawns a BMX."],
+["Spawn Caddy","1-999-465-3461","Vehicles","Spawns a golf cart."],
+["Spawn Comet","1-999-266-38","Vehicles","Spawns a Comet."],
+["Spawn Rapid GT","1-999-727-4348","Vehicles","Spawns a Rapid GT."],
+["Spawn Sanchez","1-999-633-7623","Vehicles","Spawns a Sanchez dirt bike."],
+["Spawn limousine","1-999-846-39663","Vehicles","Spawns a limousine."]
+];
+function render(kind){const data=kind==="rdr"?rdr:gta,term=document.getElementById(kind+"Search").value.toLowerCase(),cat=document.getElementById(kind+"Filter").value,root=document.getElementById(kind+"Cards");root.innerHTML="";data.filter(x=>(cat==="all"||x[2]===cat)&&x.join(" ").toLowerCase().includes(term)).forEach(x=>{const el=document.createElement("article");el.className="card";const h=document.createElement("h3");h.textContent=x[0];const m=document.createElement("p");m.className="meta";m.textContent=x[2]+" · "+x[3];const c=document.createElement("div");c.className="code";c.textContent=x[1];const b=document.createElement("button");b.textContent="Copy "+(kind==="rdr"?"phrase":"number");b.onclick=async()=>{try{await navigator.clipboard.writeText(x[1]);b.textContent="Copied";setTimeout(()=>b.textContent="Copy "+(kind==="rdr"?"phrase":"number"),1000)}catch(e){b.textContent="Select and copy"}};el.append(h,m,c,b);root.append(el)});if(!root.children.length)root.textContent="No matching cheats found."}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("hidden",s.id!==b.dataset.tab))});
+["rdr","gta"].forEach(k=>{document.getElementById(k+"Search").oninput=()=>render(k);document.getElementById(k+"Filter").onchange=()=>render(k);render(k)});
+</script></body></html>
