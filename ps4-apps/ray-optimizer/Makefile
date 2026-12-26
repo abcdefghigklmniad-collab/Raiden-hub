@@ -10,7 +10,7 @@ LIBS := -lc -lkernel -lc++ -lSceUserService -lSceVideoOut -lSceAudioOut -lScePad
 CFLAGS := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -O2 -c -isysroot $(TOOLCHAIN) -isystem $(TOOLCHAIN)/include
 LDFLAGS := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(TOOLCHAIN)/lib $(LIBS) $(TOOLCHAIN)/lib/crt1.o
 all: $(CONTENT_ID).pkg
-build/main.o: src/main.c ../../shared/dashboard.h
+build/main.o: src/main.c ../shared/dashboard.h
 	mkdir -p build
 	$(CC) $(CFLAGS) -o $@ $<
 eboot.bin: build/main.o
