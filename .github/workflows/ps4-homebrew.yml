@@ -1,0 +1,55 @@
+name: PS4 Homebrew PKG Builds
+on:
+  push:
+    branches: [ps4-native-apps]
+    paths:
+      - "ps4-apps/**"
+      - ".github/workflows/ps4-homebrew.yml"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make curl clang lld libicu-dev libssl-dev python3-pil
+      - name: Download OpenOrbis toolchain
+        run: |
+          mkdir -p "$HOME/oo"
+          curl -fL --retry 3 https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz -o "$HOME/oo/toolchain.tar.gz"
+          tar -xzf "$HOME/oo/toolchain.tar.gz" -C "$HOME/oo"
+          LINKER="$(find "$HOME/oo" -name link.x -print -quit)"
+          test -n "$LINKER"
+          OO_ROOT="$(dirname "$LINKER")"
+          echo "OO_PS4_TOOLCHAIN=$OO_ROOT" >> "$GITHUB_ENV"
+          echo "Toolchain root: $OO_ROOT"
+      - name: Generate icons and stage package metadata
+        run: |
+          python3 ps4-apps/generate_icons.py
+          RIGHT="$(find "$OO_PS4_TOOLCHAIN" -name right.sprx -print -quit)"
+          test -n "$RIGHT"
+          for app in ray-optimizer raycraft-manager; do
+            mkdir -p "ps4-apps/$app/sce_sys/about"
+            cp "$RIGHT" "ps4-apps/$app/sce_sys/about/right.sprx"
+          done
+      - name: Build both PKGs
+        run: |
+          for app in ray-optimizer raycraft-manager; do
+            echo "Building $app"
+            make -C "ps4-apps/$app"
+            test -s "ps4-apps/$app/"*.pkg
+            test -s "ps4-apps/$app/eboot.bin"
+          done
+      - name: Upload PKG and ELF artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ray-ps4-apps
+          path: |
+            ps4-apps/ray-optimizer/*.pkg
+            ps4-apps/ray-optimizer/eboot.bin
+            ps4-apps/raycraft-manager/*.pkg
+            ps4-apps/raycraft-manager/eboot.bin
+          if-no-files-found: error
+          retention-days: 30
