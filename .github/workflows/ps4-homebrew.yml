@@ -25,27 +25,37 @@ jobs:
           OO_ROOT="$(dirname "$LINKER")"
           echo "OO_PS4_TOOLCHAIN=$OO_ROOT" >> "$GITHUB_ENV"
           echo "Toolchain root: $OO_ROOT"
-      - name: Generate icons and stage package metadata
+      - name: Generate icons and stage package runtime files
         run: |
           python3 ps4-apps/generate_icons.py
           RIGHT="$(find "$OO_PS4_TOOLCHAIN" -name right.sprx -print -quit)"
-          test -n "$RIGHT"
+          LIBC="$(find "$OO_PS4_TOOLCHAIN" -path '*/data/modules/libc.prx' -print -quit)"
+          FIOS="$(find "$OO_PS4_TOOLCHAIN" -path '*/data/modules/libSceFios2.prx' -print -quit)"
+          test -s "$RIGHT"
+          test -s "$LIBC"
+          test -s "$FIOS"
           for app in ray-optimizer raycraft-manager; do
-            mkdir -p "ps4-apps/$app/sce_sys/about"
+            mkdir -p "ps4-apps/$app/sce_sys/about" "ps4-apps/$app/sce_module"
             cp "$RIGHT" "ps4-apps/$app/sce_sys/about/right.sprx"
+            cp "$LIBC" "ps4-apps/$app/sce_module/libc.prx"
+            cp "$FIOS" "ps4-apps/$app/sce_module/libSceFios2.prx"
           done
-      - name: Build both PKGs
+      - name: Build and validate both PKGs
         run: |
+          set -euo pipefail
           for app in ray-optimizer raycraft-manager; do
-            echo "Building $app"
+            echo "Building and validating $app"
             make -C "ps4-apps/$app"
-            test -s "ps4-apps/$app/"*.pkg
+            pkg="$(find "ps4-apps/$app" -maxdepth 1 -name '*.pkg' -print -quit)"
+            test -s "$pkg"
             test -s "ps4-apps/$app/eboot.bin"
+            "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_validate --verbose "$pkg"
+            "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_listentries "$pkg"
           done
-      - name: Upload PKG and ELF artifacts
+      - name: Upload validated PKGs and standalone EBOOT files
         uses: actions/upload-artifact@v4
         with:
-          name: ray-ps4-apps
+          name: ray-ps4-apps-validated
           path: |
             ps4-apps/ray-optimizer/*.pkg
             ps4-apps/ray-optimizer/eboot.bin
