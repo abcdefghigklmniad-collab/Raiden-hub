@@ -1,4 +1,4 @@
-#include "../../shared/dashboard.h"
+#include "../shared/dashboard.h"
 int main(void){
  static const char*items[]={"ADDON LIBRARY","RESOURCE PACKS","USB FILE GUIDE","IMPORT STATUS","ABOUT"};
  static const char*notes[]={
