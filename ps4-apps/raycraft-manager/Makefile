@@ -1,7 +1,7 @@
 TITLE := RayCraft Manager
 VERSION := 01.00
 TITLE_ID := RAYCM0001
-CONTENT_ID := IV0000-RAYCM0001_00-RAYCRAFTMANAGER000
+CONTENT_ID := IV0000-RAYCM0001_00-RAYCRAFTMGR00000
 TOOLCHAIN := $(OO_PS4_TOOLCHAIN)
 CC := clang
 LD := ld.lld
@@ -20,6 +20,9 @@ sce_sys/param.sfo: Makefile
 	$(PKG)/PkgTool.Core sfo_new $@
 	$(PKG)/PkgTool.Core sfo_setentry $@ APP_TYPE --type Integer --maxsize 4 --value 1
 	$(PKG)/PkgTool.Core sfo_setentry $@ APP_VER --type Utf8 --maxsize 8 --value '$(VERSION)'
+	$(PKG)/PkgTool.Core sfo_setentry $@ ATTRIBUTE --type Integer --maxsize 4 --value 0
+	$(PKG)/PkgTool.Core sfo_setentry $@ DOWNLOAD_DATA_SIZE --type Integer --maxsize 4 --value 0
+	$(PKG)/PkgTool.Core sfo_setentry $@ SYSTEM_VER --type Integer --maxsize 4 --value 0
 	$(PKG)/PkgTool.Core sfo_setentry $@ CATEGORY --type Utf8 --maxsize 4 --value 'gd'
 	$(PKG)/PkgTool.Core sfo_setentry $@ CONTENT_ID --type Utf8 --maxsize 48 --value '$(CONTENT_ID)'
 	$(PKG)/PkgTool.Core sfo_setentry $@ TITLE --type Utf8 --maxsize 128 --value '$(TITLE)'
